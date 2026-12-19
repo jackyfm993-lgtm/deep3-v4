@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><title>百家乐策略分析器 V5.0 · 双引擎</title>
+<meta name="theme-color" content="#101827"><title>百家乐策略分析器 V5.1 · 双引擎</title>
 <style>
 :root{--bg:#0b1220;--panel:#131e30;--line:#2b3b53;--text:#edf3fb;--muted:#9aabc1;--gold:#e8c477;--red:#ef8585;--blue:#85b8f5}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#101a2b 55%,#0b1220);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -83,7 +83,7 @@ button:active{transform:none!important;filter:none!important}
 .row{display:flex;gap:8px}
 .row.between{justify-content:space-between;align-items:center;flex-wrap:wrap}
 
-/* V5.0: responsive controls and compact status */
+/* V5.1: responsive controls and compact status */
 .side-select-button[aria-pressed="true"]{border-color:var(--gold);background:#25354b;box-shadow:0 0 0 1px var(--gold)}
 .card-keypad button{min-height:48px}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -101,16 +101,16 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .pausedText{color:#ffd18a}
 </style></head>
 <body><div class="wrap">
-<header class="top"><div><div class="eyebrow">BACCARAT · MANUAL TRACKER</div><div class="title">百家乐策略分析器</div><div class="sub">八副牌牌靴管理 · 三引擎独立实验 · 全量历史回测</div></div><div class="version">V5.0</div></header>
+<header class="top"><div><div class="eyebrow">BACCARAT · MANUAL TRACKER</div><div class="title">百家乐策略分析器</div><div class="sub">八副牌牌靴管理 · 三引擎独立实验 · 全量历史回测</div></div><div class="version">V5.1</div></header>
 <section class="panel judgement-sticky">
 <h2>① 当前判断</h2>
-<div class="stats"><div class="stat"><span>已记录局数</span><b id="totalHands">0</b></div><div class="stat"><span>当前统计预测数</span><b id="totalPred">0</b></div><div class="stat"><span>非和局命中率</span><b id="hitRate">—</b></div></div>
+<div class="stats"><div class="stat"><span>已记录局数</span><b id="totalHands">0</b></div><div class="stat"><span>近期虚拟样本</span><b id="totalPred">0</b></div><div class="stat"><span>虚拟命中率</span><b id="hitRate">—</b></div></div>
 <div class="result" id="prediction">
   <div class="small muted">AI 研究观察（不提供下注方向）</div>
   <div class="pick none">尚无判断</div>
   <div id="rollingStatus" class="small muted"></div><div class="small muted" id="predictionSource" style="margin-top:4px"></div>
 </div>
-<div class="warn">最近30次有效虚拟预测历史命中率须达到58%才显示原规则信号；不足30次或低于阈值时观望。五连闲暂停仍有效。历史命中率不是下一局胜率。</div>
+<div class="warn">最近7次有效虚拟预测历史命中率须达到53.3%仅用于统计观察；不足7次或低于阈值时观望。五连闲暂停仍有效。历史命中率不是下一局胜率。</div>
 </section>
 <div class="grid">
 <section class="panel">
@@ -214,7 +214,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 <div class="small muted" style="margin-top:8px">点数：A=1，2–9按牌面，10/J/Q/K=0；总点数取个位。V2.3已停用不可触发的原规则1；规则2优先于规则3。</div></section>
 
 <section class="panel section" id="v23Lab">
- <div class="row between" style="flex-wrap:wrap"><h2>⑦ 双引擎分析中心</h2><span class="version">V5.0 · 双引擎</span></div>
+ <div class="row between" style="flex-wrap:wrap"><h2>⑦ 双引擎分析中心</h2><span class="version">V5.1 · 双引擎</span></div>
  <p class="small muted">规则信号与剩余牌理论概率独立运行。概率引擎按当前牌靴已知消耗、无放回抽样及百家乐补牌规则枚举下一局；未知牌靴归属的历史记录不会被计入。未记录的烧牌、切牌或漏录会限制实际牌靴准确性。剩余不足6张时保守结束该牌靴，也可手动提前换靴。</p>
  <div class="stats">
   <div class="stat"><span>规则引擎信号</span><b id="v23RuleSignal">—</b></div>
@@ -260,7 +260,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 <section class="panel section"><div class="row between" style="flex-wrap:wrap"><h2>⑧ 历史记录</h2><div class="actions" style="margin:0"><button class="secondary" id="export">导出CSV</button><button class="danger" id="clearHistory">清空全部历史</button></div></div>
 <div class="history"><table><thead><tr><th>局数</th><th>闲家</th><th>庄家</th><th>本局结果</th><th>上一局预测</th><th>判定</th></tr></thead><tbody id="historyBody"><tr><td colspan="6" class="muted">暂无记录</td></tr></tbody></table></div></section>
-<section class="panel section" id="fundLab"><h2>AI 资金记录与风险审计</h2><p class="small muted">独立记录实际已结算盈亏，不自动下注。初始资金 €100，止损 €90，盈利停止线 €110。</p><div class="stats"><div class="stat"><span>余额</span><b id="fBalance">—</b></div><div class="stat"><span>累计盈亏</span><b id="fProfit">—</b></div><div class="stat"><span>最大回撤</span><b id="fDraw">—</b></div></div><p id="fStatus" role="status" class="warn"></p><label>实际已结算盈亏 (€，亏损输入负数)</label><input id="fAmount" type="number" step="0.01" style="width:100%;padding:10px"><div class="actions"><button class="secondary" id="fAdd">记录实际盈亏</button><button class="secondary" id="fExport">导出资金 CSV</button></div><svg id="fChart" viewBox="0 0 320 100" width="100%" role="img" aria-label="余额变化曲线"></svg><p id="fAI" class="small muted"></p><p id="fRolling" class="small muted"></p></section><section class="panel section" id="neuralLab"><h2>⑨ 神经网络自主学习实验室</h2><p class="small muted">离线多层神经网络（10→8→3），仅用于历史数据研究，不参与下注信号。按时间顺序先验证后训练，与固定概率基准比较。</p><div class="stats"><div class="stat"><span>学习样本</span><b id="nnN">0</b></div><div class="stat"><span>网络平均误差</span><b id="nnLoss">—</b></div><div class="stat"><span>基准平均误差</span><b id="nnBase">—</b></div></div><p class="small muted" id="nnStatus">等待历史数据</p><div class="actions"><button class="secondary" id="nnTrain">重新学习历史</button><button class="danger" id="nnReset">独立复零</button></div><label class="small"><input type="checkbox" id="nnAuto" checked> 自动学习新记录</label><div class="warn">随机发牌不能依靠神经网络可靠预测。误差采用三分类 Brier 分数，越低越好；不显示下注方向。仅使用同牌靴相邻合法记录。</div></section><section class="panel section"><h2>DeepSeek 云端统计审计</h2><p class="small muted">手动发送汇总数据；不上传逐局牌面，不生成下注信号。云端故障不影响本地保存。</p><div class="actions"><select id="cloudModel"><option value="deepseek-flash">Flash</option><option value="deepseek-v4-pro">Pro 深度分析</option></select><button class="primary" id="cloudRun">云端统计分析</button></div><p id="auditUsage" class="small muted">费用：每次最多1200输出 Token；每日最多5次请求（进程内限制）。</p><div class="actions"><button class="secondary" id="auditHistory">查看上次报告</button></div><pre id="cloudReport" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live="polite">尚未连接</pre></section><div id="storageNotice" role="status" class="warn" hidden></div><div class="footer">V5.0 · 双引擎分析 / 五连闲暂停 · 数据校验版。拍照功能已移除；胜负统计可单独清零，历史记录保留。数据保存在当前浏览器本地，建议定期导出CSV备份。</div>
+<section class="panel section" id="fundLab"><h2>AI 资金记录与风险审计</h2><p class="small muted">独立记录实际已结算盈亏，不自动下注。初始资金 €100，止损 €90，盈利停止线 €110。</p><div class="stats"><div class="stat"><span>余额</span><b id="fBalance">—</b></div><div class="stat"><span>累计盈亏</span><b id="fProfit">—</b></div><div class="stat"><span>最大回撤</span><b id="fDraw">—</b></div></div><p id="fStatus" role="status" class="warn"></p><label>实际已结算盈亏 (€，亏损输入负数)</label><input id="fAmount" type="number" step="0.01" style="width:100%;padding:10px"><div class="actions"><button class="secondary" id="fAdd">记录实际盈亏</button><button class="secondary" id="fExport">导出资金 CSV</button></div><svg id="fChart" viewBox="0 0 320 100" width="100%" role="img" aria-label="余额变化曲线"></svg><p id="fAI" class="small muted"></p><p id="fRolling" class="small muted"></p></section><section class="panel section" id="neuralLab"><h2>⑨ 神经网络自主学习实验室</h2><p class="small muted">离线多层神经网络（10→8→3），仅用于历史数据研究，不参与下注信号。按时间顺序先验证后训练，与固定概率基准比较。</p><div class="stats"><div class="stat"><span>学习样本</span><b id="nnN">0</b></div><div class="stat"><span>网络平均误差</span><b id="nnLoss">—</b></div><div class="stat"><span>基准平均误差</span><b id="nnBase">—</b></div></div><p class="small muted" id="nnStatus">等待历史数据</p><div class="actions"><button class="secondary" id="nnTrain">重新学习历史</button><button class="danger" id="nnReset">独立复零</button></div><label class="small"><input type="checkbox" id="nnAuto" checked> 自动学习新记录</label><div class="warn">随机发牌不能依靠神经网络可靠预测。误差采用三分类 Brier 分数，越低越好；不显示下注方向。仅使用同牌靴相邻合法记录。</div></section><section class="panel section"><h2>DeepSeek 云端统计审计</h2><p class="small muted">手动发送汇总数据；不上传逐局牌面，不生成下注信号。云端故障不影响本地保存。</p><div class="actions"><select id="cloudModel"><option value="deepseek-flash">Flash</option><option value="deepseek-v4-pro">Pro 深度分析</option></select><label class="small"><input type="checkbox" id="autoAudit"> 自动统计审计（每新增20局，至少间隔6小时，可能产生费用）</label><button class="primary" id="cloudRun">云端统计分析</button></div><p id="auditUsage" class="small muted">费用：每次最多1200输出 Token；每日最多5次请求（进程内限制）。</p><div class="actions"><button class="secondary" id="auditHistory">查看上次报告</button></div><pre id="cloudReport" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live="polite">尚未连接</pre></section><div id="storageNotice" role="status" class="warn" hidden></div><div class="footer">V5.1 · 双引擎分析 / 五连闲暂停 · 数据校验版。拍照功能已移除；胜负统计可单独清零，历史记录保留。数据保存在当前浏览器本地，建议定期导出CSV备份。</div>
 </div>
 
 <script>
@@ -299,8 +299,8 @@ function rollingObservation(){
   if(prev&&Number(h.no)===Number(prev.no)+1&&eligibleHand(prev)&&eligibleHand(h)&&streak<5&&analyze(prev.cards).pred&&h.outcome!=="和")results.push(h.outcome==="庄"?1:0);
   streak=advancePlayerStreak(streak,h);prev=h;
  }
- const recent=results.slice(-30),n=recent.length,hits=recent.reduce((a,b)=>a+b,0);
- return {n,hits,rate:n?hits/n:0,ready:n===30&&hits/n>=0.58};
+ const recent=results.slice(-7),n=recent.length,hits=recent.reduce((a,b)=>a+b,0);
+ return {n,hits,rate:n?hits/n:0,ready:n===7&&hits/n>=0.533};
 }
 function getNextRecommendation(){
  const ordered=currentShoeHands().slice().sort((a,b)=>Number(a.no)-Number(b.no));
@@ -312,7 +312,7 @@ function getNextRecommendation(){
  const reversed=!!originalSignal;
  const observation=rollingObservation();
   const pred=null; // V5 research-only: no live betting direction
- return{observation,analysis,originalSignal,pred,reversed:!!pred&&reversed,streak,paused,remaining:0,strategyVersion:"reverse-v2-pause5-observe58"};
+ return{observation,analysis,originalSignal,pred,reversed:!!pred&&reversed,streak,paused,remaining:0,strategyVersion:"reverse-v2-pause5-observe533"};
 }
 
 function deriveNextShoeId(){const maxShoe=hands.reduce((m,h)=>{const id=Number(h.shoeId);return Number.isFinite(id)&&id>m?id:m},0);return maxShoe+1}
@@ -427,7 +427,7 @@ function renderPredictionSource(rec){
  const el=document.getElementById("predictionSource");if(!el)return;
  if(!rec){el.textContent="";return}
  const o=rec.observation;
- if(o&&!o.ready){el.textContent=o.n<30?`虚拟验证 ${o.n}/30 次｜样本不足`:`最近30次虚拟命中 ${o.hits}/30（${(o.rate*100).toFixed(1)}%）｜低于58%`;return;}
+ if(o&&!o.ready){el.textContent=o.n<7?`虚拟验证 ${o.n}/7 次｜样本不足`:`最近7次虚拟命中 ${o.hits}/7（${(o.rate*100).toFixed(1)}%）｜低于53.3%`;return;}
  if(rec.paused){el.textContent=`连续 ${rec.streak} 次闲胜｜等待庄胜解除暂停（和局不解除）`;return}
  if(!rec.pred){el.textContent=`连续闲胜：${rec.streak}/5｜未触发原策略`;return}
  el.textContent=rec.reversed?`原始信号：${rec.originalSignal} → 已反转 → ${rec.pred}｜连续闲胜：${rec.streak}/5`:`直接采用原始信号：${rec.pred}｜连续闲胜：${rec.streak}/5`;
@@ -585,7 +585,7 @@ function renderJudgement(){
  if(rec.paused){pick.className="pick pausedText";pick.textContent="暂停推荐"}
  else if(rec.pred){pick.className="pick "+(rec.pred==="庄"?"bankerText":"playerText");pick.textContent=rec.pred}
  else{pick.className="pick none";pick.textContent=rec.observation&&!rec.observation.ready?"观望":"尚无判断"}
- const o=rec.observation;document.getElementById("rollingStatus").textContent=`虚拟验证：${o.hits}/${o.n}（${o.n?(o.rate*100).toFixed(1)+"%":"—"}）｜阈值58%｜${o.ready?"达到历史阈值":"观望"}`;
+ const o=rec.observation;document.getElementById("totalPred").textContent=o.n;document.getElementById("hitRate").textContent=o.n?`${o.hits}/${o.n}（${(o.rate*100).toFixed(1)}%）`:"—";document.getElementById("rollingStatus").textContent=`虚拟验证：${o.hits}/${o.n}（${o.n?(o.rate*100).toFixed(1)+"%":"—"}）｜阈值53.3%｜${o.ready?"达到历史阈值":"观望"}`;
   renderPredictionSource(rec);
 }
 
@@ -841,7 +841,7 @@ document.getElementById("nnReset").onclick=()=>{if(!confirm("重置学习模型�
 
 const FUNDKEY="deep3_fund_v50";
 let fund=[];try{const x=JSON.parse(readStorage(FUNDKEY)||"[]");if(Array.isArray(x))fund=x.filter(r=>Number.isSafeInteger(r.cents)&&typeof r.date==="string")}catch(e){}
-function fundRender(){let b=10000,peak=b,dd=0,points=[b];for(const r of fund){b+=r.cents;peak=Math.max(peak,b);dd=Math.max(dd,peak-b);points.push(b)}const euro=n=>"€"+(n/100).toFixed(2);for(const [id,n] of [["fBalance",b],["fProfit",b-10000],["fDraw",dd]])document.getElementById(id).textContent=euro(n);document.getElementById("fStatus").textContent=b<=9000?"已达到止损线，建议结束游戏。":b>=11000?"已达到盈利停止线，建议结束游戏。":"资金记录中；不提供下注建议。";const lo=Math.min(...points,9000),hi=Math.max(...points,11000);document.getElementById("fChart").innerHTML='<polyline fill="none" stroke="#85b8f5" stroke-width="2" points="'+points.map((v,i)=>`${10+300*i/Math.max(1,points.length-1)},${90-80*(v-lo)/(hi-lo)}`).join(' ')+'"/>';const m=nnModel;document.getElementById("fAI").textContent=m&&m.n?`AI 时序验证：${m.n} 样本；网络 Brier ${(m.loss/m.n).toFixed(4)}，基准 ${(m.base/m.n).toFixed(4)}。${m.loss<m.base?"历史误差较低，仍需独立验证。":"未优于基准。"}`:"AI 等待学习样本";const o=rollingObservation();document.getElementById("fRolling").textContent=`虚拟规则统计：${o.hits}/${o.n}，${o.n?(100*o.rate).toFixed(1)+"%":"无样本"}；58%仅为历史观察阈值。`;}
+function fundRender(){let b=10000,peak=b,dd=0,points=[b];for(const r of fund){b+=r.cents;peak=Math.max(peak,b);dd=Math.max(dd,peak-b);points.push(b)}const euro=n=>"€"+(n/100).toFixed(2);for(const [id,n] of [["fBalance",b],["fProfit",b-10000],["fDraw",dd]])document.getElementById(id).textContent=euro(n);document.getElementById("fStatus").textContent=b<=9000?"已达到止损线，建议结束游戏。":b>=11000?"已达到盈利停止线，建议结束游戏。":"资金记录中；不提供下注建议。";const lo=Math.min(...points,9000),hi=Math.max(...points,11000);document.getElementById("fChart").innerHTML='<polyline fill="none" stroke="#85b8f5" stroke-width="2" points="'+points.map((v,i)=>`${10+300*i/Math.max(1,points.length-1)},${90-80*(v-lo)/(hi-lo)}`).join(' ')+'"/>';const m=nnModel;document.getElementById("fAI").textContent=m&&m.n?`AI 时序验证：${m.n} 样本；网络 Brier ${(m.loss/m.n).toFixed(4)}，基准 ${(m.base/m.n).toFixed(4)}。${m.loss<m.base?"历史误差较低，仍需独立验证。":"未优于基准。"}`:"AI 等待学习样本";const o=rollingObservation();document.getElementById("fRolling").textContent=`虚拟规则统计：${o.hits}/${o.n}，${o.n?(100*o.rate).toFixed(1)+"%":"无样本"}；53.3%仅为历史观察阈值。`;}
 document.getElementById("fAdd").onclick=()=>{const el=document.getElementById("fAmount"),n=Number(el.value),c=Math.round(n*100);if(!el.value.trim()||!Number.isSafeInteger(c)||Math.abs(c)>100000000){alert("请输入有效结算金额");return}fund.push({date:new Date().toISOString(),cents:c});writeStorage(FUNDKEY,JSON.stringify(fund));el.value="";fundRender()};
 document.getElementById("fExport").onclick=()=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob(["date,profit_eur\n"+fund.map(r=>r.date+","+(r.cents/100).toFixed(2)).join("\n")],{type:"text/csv"}));a.href=u;a.download="deep3_funds.csv";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 fundRender();
@@ -849,7 +849,12 @@ fundRender();
 setActiveCardSide("player");
 updateAll();
 
- document.getElementById('cloudRun').onclick=async()=>{const b=document.getElementById('cloudRun'), out=document.getElementById('cloudReport'); if(!confirm('将庄闲和局历史汇总数量发送至 DeepSeek？可能产生 API 费用。'))return; b.disabled=true;out.textContent='云端分析中…';const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),45000);try{const summary={total:hands.length,banker:hands.filter(h=>h.outcome==='庄').length,player:hands.filter(h=>h.outcome==='闲').length,tie:hands.filter(h=>h.outcome==='和').length};const r=await fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({summary,model:document.getElementById('cloudModel').value}),signal:ctrl.signal});const j=await r.json();if(!r.ok)throw Error(j.error||'请求失败');out.textContent=j.report;try{localStorage.setItem("deep3_audit_last",JSON.stringify({date:new Date().toISOString(),report:j.report,usage:j.usage}));}catch(e){};document.getElementById("auditUsage").textContent="本次 Token："+JSON.stringify(j.usage||{});}catch(e){out.textContent='云端不可用：'+e.message+'。本地保存不受影响。';}finally{clearTimeout(timer);b.disabled=false;}};
+ async function runAudit(auto=false){const b=document.getElementById('cloudRun'), out=document.getElementById('cloudReport'); if(b.disabled)return;if(!auto&&!confirm('将庄闲和局历史汇总数量发送至 DeepSeek？可能产生 API 费用。'))return; b.disabled=true;out.textContent='云端分析中…';const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),45000);try{const summary={total:hands.length,banker:hands.filter(h=>h.outcome==='庄').length,player:hands.filter(h=>h.outcome==='闲').length,tie:hands.filter(h=>h.outcome==='和').length};const r=await fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({summary,model:document.getElementById('cloudModel').value}),signal:ctrl.signal});const j=await r.json();if(!r.ok)throw Error(j.error||'请求失败');out.textContent=j.report;try{localStorage.setItem("deep3_audit_last",JSON.stringify({date:new Date().toISOString(),report:j.report,usage:j.usage}));}catch(e){};document.getElementById("auditUsage").textContent="本次 Token："+JSON.stringify(j.usage||{});}catch(e){out.textContent='云端不可用：'+e.message+'。本地保存不受影响。';}finally{clearTimeout(timer);b.disabled=false;}};
+document.getElementById('cloudRun').onclick=()=>runAudit();
+const autoAudit=document.getElementById('autoAudit');
+function maybeAudit(){if(!autoAudit.checked)return;const last=Number(readStorage('deep3_auto_audit_time'))||0;const n=Number(readStorage('deep3_auto_audit_n'))||0;if(hands.length-n<20||Date.now()-last<21600000)return;writeStorage('deep3_auto_audit_time',String(Date.now()));writeStorage('deep3_auto_audit_n',String(hands.length));runAudit(true);}
+autoAudit.onchange=()=>{if(autoAudit.checked&&!confirm('开启自动发送汇总数据？可能产生 API 费用。'))autoAudit.checked=false;};
+document.getElementById('saveHand').addEventListener('click',()=>setTimeout(maybeAudit,0));
 document.getElementById('auditHistory').onclick=()=>{try{const a=JSON.parse(localStorage.getItem('deep3_audit_last')||'null');document.getElementById('cloudReport').textContent=a?a.date+'\n'+a.report:'暂无已保存报告';}catch(e){document.getElementById('cloudReport').textContent='报告读取失败';}};
 </script>
 </body>

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><title>百家乐策略分析器 V4.0 · 双引擎</title>
+<meta name="theme-color" content="#101827"><title>百家乐策略分析器 V4.1 · 双引擎</title>
 <style>
 :root{--bg:#0b1220;--panel:#131e30;--line:#2b3b53;--text:#edf3fb;--muted:#9aabc1;--gold:#e8c477;--red:#ef8585;--blue:#85b8f5}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#101a2b 55%,#0b1220);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -83,7 +83,7 @@ button:active{transform:none!important;filter:none!important}
 .row{display:flex;gap:8px}
 .row.between{justify-content:space-between;align-items:center;flex-wrap:wrap}
 
-/* V4.0: responsive controls and compact status */
+/* V4.1: responsive controls and compact status */
 .side-select-button[aria-pressed="true"]{border-color:var(--gold);background:#25354b;box-shadow:0 0 0 1px var(--gold)}
 .card-keypad button{min-height:48px}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -101,7 +101,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .pausedText{color:#ffd18a}
 </style></head>
 <body><div class="wrap">
-<header class="top"><div><div class="eyebrow">BACCARAT · MANUAL TRACKER</div><div class="title">百家乐策略分析器</div><div class="sub">八副牌牌靴管理 · 三引擎独立实验 · 全量历史回测</div></div><div class="version">V4.0</div></header>
+<header class="top"><div><div class="eyebrow">BACCARAT · MANUAL TRACKER</div><div class="title">百家乐策略分析器</div><div class="sub">八副牌牌靴管理 · 三引擎独立实验 · 全量历史回测</div></div><div class="version">V4.1</div></header>
 <section class="panel judgement-sticky">
 <h2>① 当前判断</h2>
 <div class="stats"><div class="stat"><span>已记录局数</span><b id="totalHands">0</b></div><div class="stat"><span>当前统计预测数</span><b id="totalPred">0</b></div><div class="stat"><span>非和局命中率</span><b id="hitRate">—</b></div></div>
@@ -214,7 +214,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 <div class="small muted" style="margin-top:8px">点数：A=1，2–9按牌面，10/J/Q/K=0；总点数取个位。V2.3已停用不可触发的原规则1；规则2优先于规则3。</div></section>
 
 <section class="panel section" id="v23Lab">
- <div class="row between" style="flex-wrap:wrap"><h2>⑦ 双引擎分析中心</h2><span class="version">V4.0 · 双引擎</span></div>
+ <div class="row between" style="flex-wrap:wrap"><h2>⑦ 双引擎分析中心</h2><span class="version">V4.1 · 双引擎</span></div>
  <p class="small muted">规则信号与剩余牌理论概率独立运行。概率引擎按当前牌靴已知消耗、无放回抽样及百家乐补牌规则枚举下一局；未知牌靴归属的历史记录不会被计入。未记录的烧牌、切牌或漏录会限制实际牌靴准确性。剩余不足6张时保守结束该牌靴，也可手动提前换靴。</p>
  <div class="stats">
   <div class="stat"><span>规则引擎信号</span><b id="v23RuleSignal">—</b></div>
@@ -260,7 +260,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 <section class="panel section"><div class="row between" style="flex-wrap:wrap"><h2>⑧ 历史记录</h2><div class="actions" style="margin:0"><button class="secondary" id="export">导出CSV</button><button class="danger" id="clearHistory">清空全部历史</button></div></div>
 <div class="history"><table><thead><tr><th>局数</th><th>闲家</th><th>庄家</th><th>本局结果</th><th>上一局预测</th><th>判定</th></tr></thead><tbody id="historyBody"><tr><td colspan="6" class="muted">暂无记录</td></tr></tbody></table></div></section>
-<section class="panel section" id="neuralLab"><h2>⑨ 神经网络自主学习实验室</h2><p class="small muted">离线多层神经网络（10→8→3），仅用于历史数据研究，不参与下注信号。按时间顺序先验证后训练，与固定概率基准比较。</p><div class="stats"><div class="stat"><span>学习样本</span><b id="nnN">0</b></div><div class="stat"><span>网络平均误差</span><b id="nnLoss">—</b></div><div class="stat"><span>基准平均误差</span><b id="nnBase">—</b></div></div><p class="small muted" id="nnStatus">等待历史数据</p><div class="actions"><button class="secondary" id="nnTrain">重新学习历史</button><button class="danger" id="nnReset">独立复零</button></div><label class="small"><input type="checkbox" id="nnAuto" checked> 自动学习新记录</label><div class="warn">随机发牌不能依靠神经网络可靠预测。误差采用三分类 Brier 分数，越低越好；不显示下注方向。仅使用同牌靴相邻合法记录。</div></section><section class="panel section"><h2>DeepSeek 云端统计审计</h2><p class="small muted">手动发送汇总数据；不上传逐局牌面，不生成下注信号。云端故障不影响本地保存。</p><div class="actions"><select id="cloudModel"><option value="deepseek-flash">Flash</option><option value="deepseek-v4-pro">Pro 深度分析</option></select><button class="primary" id="cloudRun">云端统计分析</button></div><pre id="cloudReport" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live="polite">尚未连接</pre></section><div id="storageNotice" role="status" class="warn" hidden></div><div class="footer">V4.0 · 双引擎分析 / 五连闲暂停 · 数据校验版。拍照功能已移除；胜负统计可单独清零，历史记录保留。数据保存在当前浏览器本地，建议定期导出CSV备份。</div>
+<section class="panel section" id="neuralLab"><h2>⑨ 神经网络自主学习实验室</h2><p class="small muted">离线多层神经网络（10→8→3），仅用于历史数据研究，不参与下注信号。按时间顺序先验证后训练，与固定概率基准比较。</p><div class="stats"><div class="stat"><span>学习样本</span><b id="nnN">0</b></div><div class="stat"><span>网络平均误差</span><b id="nnLoss">—</b></div><div class="stat"><span>基准平均误差</span><b id="nnBase">—</b></div></div><p class="small muted" id="nnStatus">等待历史数据</p><div class="actions"><button class="secondary" id="nnTrain">重新学习历史</button><button class="danger" id="nnReset">独立复零</button></div><label class="small"><input type="checkbox" id="nnAuto" checked> 自动学习新记录</label><div class="warn">随机发牌不能依靠神经网络可靠预测。误差采用三分类 Brier 分数，越低越好；不显示下注方向。仅使用同牌靴相邻合法记录。</div></section><section class="panel section"><h2>DeepSeek 云端统计审计</h2><p class="small muted">手动发送汇总数据；不上传逐局牌面，不生成下注信号。云端故障不影响本地保存。</p><div class="actions"><select id="cloudModel"><option value="deepseek-flash">Flash</option><option value="deepseek-v4-pro">Pro 深度分析</option></select><button class="primary" id="cloudRun">云端统计分析</button></div><p id="auditUsage" class="small muted">费用：每次最多1200输出 Token；每日最多5次请求（进程内限制）。</p><div class="actions"><button class="secondary" id="auditHistory">查看上次报告</button></div><pre id="cloudReport" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live="polite">尚未连接</pre></section><div id="storageNotice" role="status" class="warn" hidden></div><div class="footer">V4.1 · 双引擎分析 / 五连闲暂停 · 数据校验版。拍照功能已移除；胜负统计可单独清零，历史记录保留。数据保存在当前浏览器本地，建议定期导出CSV备份。</div>
 </div>
 
 <script>
@@ -825,7 +825,8 @@ document.getElementById("nnReset").onclick=()=>{if(!confirm("重置学习模型�
 setActiveCardSide("player");
 updateAll();
 
- document.getElementById('cloudRun').onclick=async()=>{const b=document.getElementById('cloudRun'), out=document.getElementById('cloudReport'); if(!confirm('将庄闲和局历史汇总数量发送至 DeepSeek？可能产生 API 费用。'))return; b.disabled=true;out.textContent='云端分析中…';const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),45000);try{const summary={total:hands.length,banker:hands.filter(h=>h.outcome==='庄').length,player:hands.filter(h=>h.outcome==='闲').length,tie:hands.filter(h=>h.outcome==='和').length};const r=await fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({summary,model:document.getElementById('cloudModel').value}),signal:ctrl.signal});const j=await r.json();if(!r.ok)throw Error(j.error||'请求失败');out.textContent=j.report;}catch(e){out.textContent='云端不可用：'+e.message+'。本地保存不受影响。';}finally{clearTimeout(timer);b.disabled=false;}};
+ document.getElementById('cloudRun').onclick=async()=>{const b=document.getElementById('cloudRun'), out=document.getElementById('cloudReport'); if(!confirm('将庄闲和局历史汇总数量发送至 DeepSeek？可能产生 API 费用。'))return; b.disabled=true;out.textContent='云端分析中…';const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),45000);try{const summary={total:hands.length,banker:hands.filter(h=>h.outcome==='庄').length,player:hands.filter(h=>h.outcome==='闲').length,tie:hands.filter(h=>h.outcome==='和').length};const r=await fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({summary,model:document.getElementById('cloudModel').value}),signal:ctrl.signal});const j=await r.json();if(!r.ok)throw Error(j.error||'请求失败');out.textContent=j.report;try{localStorage.setItem("deep3_audit_last",JSON.stringify({date:new Date().toISOString(),report:j.report,usage:j.usage}));}catch(e){};document.getElementById("auditUsage").textContent="本次 Token："+JSON.stringify(j.usage||{});}catch(e){out.textContent='云端不可用：'+e.message+'。本地保存不受影响。';}finally{clearTimeout(timer);b.disabled=false;}};
+document.getElementById('auditHistory').onclick=()=>{try{const a=JSON.parse(localStorage.getItem('deep3_audit_last')||'null');document.getElementById('cloudReport').textContent=a?a.date+'\n'+a.report:'暂无已保存报告';}catch(e){document.getElementById('cloudReport').textContent='报告读取失败';}};
 </script>
 </body>
 </html>

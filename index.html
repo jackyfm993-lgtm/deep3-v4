@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><title>百家乐策略分析器 V5.4 · 双引擎</title>
+<meta name="theme-color" content="#101827"><title>百家乐策略分析器 V5.6 · 双引擎</title>
 <style>
 :root{--bg:#0b1220;--panel:#131e30;--line:#2b3b53;--text:#edf3fb;--muted:#9aabc1;--gold:#e8c477;--red:#ef8585;--blue:#85b8f5}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#101a2b 55%,#0b1220);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -83,7 +83,7 @@ button:active{transform:none!important;filter:none!important}
 .row{display:flex;gap:8px}
 .row.between{justify-content:space-between;align-items:center;flex-wrap:wrap}
 
-/* V5.4: responsive controls and compact status */
+/* V5.6: responsive controls and compact status */
 .side-select-button[aria-pressed="true"]{border-color:var(--gold);background:#25354b;box-shadow:0 0 0 1px var(--gold)}
 .card-keypad button{min-height:48px}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -106,10 +106,13 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .compact-line button{padding:3px 8px;font-size:11px;min-height:26px;border-radius:6px}
 .compact-line b{color:var(--gold)}
 @media(max-width:740px){.top{display:none}.judgement-sticky{padding:6px 8px;margin-bottom:6px}.combined-entry{gap:4px}.combined-entry label{margin-top:0}.grid>section:first-child>p{display:none}.grid>section:first-child h2{margin-bottom:4px}}
+
+.judgement-sticky #prediction .pick{font-size:21px;line-height:1.15;color:var(--gold)}.judgement-sticky #predictionSource{font-size:10px;line-height:1.2}.judgement-sticky .compact-line{white-space:normal}.judgement-sticky{gap:2px}.judgement-sticky .version{font-size:10px}
 </style></head>
 <body><div class="wrap">
-<header class="top"><div><div class="eyebrow">BACCARAT · MANUAL TRACKER</div><div class="title">百家乐策略分析器</div><div class="sub">八副牌牌靴管理 · 三引擎独立实验 · 全量历史回测</div></div><div class="version">V5.4</div></header>
+<header class="top"><div><div class="eyebrow">BACCARAT · MANUAL TRACKER</div><div class="title">百家乐策略分析器</div><div class="sub">八副牌牌靴管理 · 三引擎独立实验 · 全量历史回测</div></div><div class="version">V5.6</div></header>
 <section class="panel judgement-sticky">
+<div class="compact-line"><strong>① 当前判断</strong><span class="version" style="padding:1px 5px">V5.6</span></div><div id="prediction" class="compact-line" role="status"><span>实验观察</span><strong class="pick none">等待初始化</strong></div><div id="predictionSource" class="small muted"></div>
 <div class="compact-line"><strong>AI 实验预测</strong><span id="topNN">等待学习</span></div><div class="compact-line" id="topNNProb" style="font-size:11px">实验概率：等待有效样本</div><div class="compact-line" id="topRule" style="font-size:11px">规则状态：等待数据</div><div class="compact-line" id="topMath" style="font-size:11px">数学概率：计算中</div>
 <div class="compact-line"><span>规则虚拟命中 <b id="hitRate">—</b></span><span>余额 <b id="topBalance">—</b></span></div>
 <div class="compact-line"><span>局数 <span id="totalHands">0</span> · 样本 <span id="totalPred">0</span>/7</span><span id="topCloud">云端：待审计</span></div>
@@ -125,7 +128,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   <label for="bankerCardsInput">庄家 BANKER（最多3张）</label>
   <button type="button" class="side-select-button banker-select" id="bankerCardsInput" aria-label="选择庄家录入">点击此处选择庄家</button>
   <div class="keypad-heading" id="activeKeypadLabel">当前录入：闲家 PLAYER</div>
-  <div class="card-keypad" id="sharedCardKeypad" aria-label="庄闲共用A-K牌键"></div>
+  <div class="card-keypad" id="sharedCardKeypad" aria-label="庄闲共用A-K牌键"><button type="button" disabled>A</button><button type="button" disabled>2</button><button type="button" disabled>3</button><button type="button" disabled>10</button><button type="button" disabled>K</button><button type="button" disabled>4</button><button type="button" disabled>5</button><button type="button" disabled>6</button><button type="button" disabled>J</button><button type="button" disabled>7</button><button type="button" disabled>8</button><button type="button" disabled>9</button><button type="button" disabled>Q</button></div><noscript><p class="warn">当前预览不支持 JavaScript，请在 Safari 中打开部署网页。</p></noscript>
   <div class="keypad-actions">
     <button type="button" class="secondary" id="sharedUndo">撤销一张</button>
     <button type="button" class="secondary" id="sharedClear">清空当前一方</button>
@@ -193,7 +196,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 <div class="small muted" style="margin-top:9px">清零只重置胜负统计起点，不删除历史牌局；之后新增牌局会重新累计。历史记录仍可查看和导出。</div>
 </section>
 
-<section class="panel section"><h2>详细观察状态</h2><div id="prediction" class="result"><div class="pick none">仅统计观察</div><div id="rollingStatus" class="small muted"></div><div id="predictionSource" class="small muted"></div></div><p class="small muted">规则虚拟统计与神经网络验证独立；历史命中率不代表下一局胜率。</p></section>
+<section class="panel section"><h2>详细观察状态</h2><div id="rollingStatus" class="small muted"></div><p class="small muted">规则虚拟统计与神经网络验证独立；历史命中率不代表下一局胜率。</p></section>
 <section class="panel section" id="strategyLab">
 <h2>⑤ 策略实验室</h2>
 <p class="small muted">用已保存的真实牌局进行历史对照。结果仅描述这批样本，不代表下一局概率或未来优势。</p>
@@ -212,13 +215,13 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </section>
 <section class="panel section"><h2>⑥ 策略规则与限制</h2>
 <div class="rule"><strong>五连闲暂停</strong><br><span class="small">当前牌靴累计连续5次闲胜（忽略和局）后，从下一局起暂停推荐；开出庄胜后解除暂停，继续按原反转条件产生信号，不强制推荐。换靴时连闲计数归零。暂停期间仍记录每局牌面及理论概率，不计入预测胜负统计。</span></div>
-<div class="rule"><strong>规则1｜V2.2原规则（已停用）</strong><br><span class="small">原条件"总牌数≤2"与完整牌局至少4张牌矛盾，无法触发。该规则不用于正式判断。</span></div>
-<div class="rule"><strong>规则2</strong><br><span class="small">总牌数≥3、至少一张公牌（10/J/Q/K）、末张点数≤4且不是公牌 → 下一局闲。</span></div>
+<div class="rule"><strong>规则1｜原始规则</strong><br><span class="small">庄闲合计1–2张0点牌，末张为6–9点；历史回测标签为庄。</span></div>
+<div class="rule"><strong>规则2</strong><br><span class="small">庄闲合计至少3张0点牌，末张为A、2、3；历史回测标签为闲。</span></div>
 <div class="rule"><strong>规则3</strong><br><span class="small">本局所有牌均没有公牌 → 下一局闲。</span></div>
-<div class="small muted" style="margin-top:8px">点数：A=1，2–9按牌面，10/J/Q/K=0；总点数取个位。V2.3已停用不可触发的原规则1；规则2优先于规则3。</div></section>
+<div class="small muted" style="margin-top:8px">点数：A=1，2–9按牌面，10/J/Q/K=0；总点数取个位。三条规则互斥；仅用于历史回测。</div></section>
 
 <section class="panel section" id="v23Lab">
- <div class="row between" style="flex-wrap:wrap"><h2>⑦ 双引擎分析中心</h2><span class="version">V5.4 · 双引擎</span></div>
+ <div class="row between" style="flex-wrap:wrap"><h2>⑦ 双引擎分析中心</h2><span class="version">V5.6 · 双引擎</span></div>
  <p class="small muted">规则信号与剩余牌理论概率独立运行。概率引擎按当前牌靴已知消耗、无放回抽样及百家乐补牌规则枚举下一局；未知牌靴归属的历史记录不会被计入。未记录的烧牌、切牌或漏录会限制实际牌靴准确性。剩余不足6张时保守结束该牌靴，也可手动提前换靴。</p>
  <div class="stats">
   <div class="stat"><span>规则引擎信号</span><b id="v23RuleSignal">—</b></div>
@@ -252,7 +255,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
  <div class="section">
   <h2>规则回测（按标准发牌顺序重算）</h2>
   <div class="history"><table><thead><tr><th>规则</th><th>有效预测</th><th>命中</th><th>命中率</th><th>覆盖率</th></tr></thead><tbody id="v23RuleBody"></tbody></table></div>
-  <div class="warn" id="v23RuleNote">规则1原条件"总牌数≤2"与完整牌局至少4张牌矛盾，因此保留为停用的历史规则，不会伪造庄预测。原规则不自动替代；回测命中率排除目标和局，覆盖率以符合条件的相邻局为分母。</div>
+  <div class="warn" id="v23RuleNote">三条原始规则独立历史回测，排除目标和局，不代表未来优势。</div>
  </div>
  <div class="section">
   <h2>牌靴分组与数据质量</h2>
@@ -264,15 +267,15 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 <section class="panel section"><div class="row between" style="flex-wrap:wrap"><h2>⑧ 历史记录</h2><div class="actions" style="margin:0"><button class="secondary" id="export">导出CSV</button><button class="danger" id="clearHistory">清空全部历史</button></div></div>
 <div class="history"><table><thead><tr><th>局数</th><th>闲家</th><th>庄家</th><th>本局结果</th><th>上一局预测</th><th>判定</th></tr></thead><tbody id="historyBody"><tr><td colspan="6" class="muted">暂无记录</td></tr></tbody></table></div></section>
-<section class="panel section" id="fundLab"><h2>AI 资金记录与风险审计</h2><p class="small muted">独立记录实际已结算盈亏，不自动下注。初始资金 €100，止损 €90，盈利停止线 €110。</p><div class="stats"><div class="stat"><span>余额</span><b id="fBalance">—</b></div><div class="stat"><span>累计盈亏</span><b id="fProfit">—</b></div><div class="stat"><span>最大回撤</span><b id="fDraw">—</b></div></div><p id="fStatus" role="status" class="warn"></p><label>实际已结算盈亏 (€，亏损输入负数)</label><input id="fAmount" type="number" step="0.01" style="width:100%;padding:10px"><div class="actions"><button class="secondary" id="fAdd">记录实际盈亏</button><button class="secondary" id="fExport">导出资金 CSV</button></div><svg id="fChart" viewBox="0 0 320 100" width="100%" role="img" aria-label="余额变化曲线"></svg><p id="fAI" class="small muted"></p><p id="fRolling" class="small muted"></p></section><section class="panel section" id="neuralLab"><h2>⑨ 神经网络自主学习实验室</h2><p class="small muted">离线多层神经网络（10→8→3），仅用于历史数据研究，不参与下注信号。按时间顺序先验证后训练，与固定概率基准比较。</p><div class="stats"><div class="stat"><span>学习样本</span><b id="nnN">0</b></div><div class="stat"><span>网络平均误差</span><b id="nnLoss">—</b></div><div class="stat"><span>基准平均误差</span><b id="nnBase">—</b></div></div><p class="small muted" id="nnStatus">等待历史数据</p><div class="actions"><button class="secondary" id="nnTrain">重新学习历史</button><button class="danger" id="nnReset">独立复零</button></div><label class="small"><input type="checkbox" id="nnAuto" checked> 自动学习新记录</label><div class="warn">随机发牌不能依靠神经网络可靠预测。误差采用三分类 Brier 分数，越低越好；不显示下注方向。仅使用同牌靴相邻合法记录。</div></section><section class="panel section"><h2>DeepSeek 云端统计审计</h2><p class="small muted">手动发送汇总数据；不上传逐局牌面，不生成下注信号。云端故障不影响本地保存。</p><div class="actions"><select id="cloudModel"><option value="deepseek-flash">Flash</option><option value="deepseek-v4-pro">Pro 深度分析</option></select><label class="small"><input type="checkbox" id="autoAudit"> 自动统计审计（每新增20局，至少间隔6小时，可能产生费用）</label><button class="primary" id="cloudRun">云端统计分析</button></div><p id="auditUsage" class="small muted">费用：每次最多1200输出 Token；每日最多5次请求（进程内限制）。</p><div class="actions"><button class="secondary" id="auditHistory">查看上次报告</button></div><pre id="cloudReport" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live="polite">尚未连接</pre></section><div id="storageNotice" role="status" class="warn" hidden></div><div class="footer">V5.4 · 双引擎分析 / 五连闲暂停 · 数据校验版。拍照功能已移除；胜负统计可单独清零，历史记录保留。数据保存在当前浏览器本地，建议定期导出CSV备份。</div>
+<section class="panel section" id="fundLab"><h2>AI 资金记录与风险审计</h2><p class="small muted">独立记录实际已结算盈亏，不自动下注。初始资金 €100，止损 €90，盈利停止线 €110。</p><div class="stats"><div class="stat"><span>余额</span><b id="fBalance">—</b></div><div class="stat"><span>累计盈亏</span><b id="fProfit">—</b></div><div class="stat"><span>最大回撤</span><b id="fDraw">—</b></div></div><p id="fStatus" role="status" class="warn"></p><label>实际已结算盈亏 (€，亏损输入负数)</label><input id="fAmount" type="number" step="0.01" style="width:100%;padding:10px"><div class="actions"><button class="secondary" id="fAdd">记录实际盈亏</button><button class="secondary" id="fExport">导出资金 CSV</button></div><svg id="fChart" viewBox="0 0 320 100" width="100%" role="img" aria-label="余额变化曲线"></svg><p id="fAI" class="small muted"></p><p id="fRolling" class="small muted"></p></section><section class="panel section" id="neuralLab"><h2>⑨ 神经网络自主学习实验室</h2><p class="small muted">离线多层神经网络（10→8→3），仅用于历史数据研究，不参与下注信号。按时间顺序先验证后训练，与固定概率基准比较。</p><div class="stats"><div class="stat"><span>学习样本</span><b id="nnN">0</b></div><div class="stat"><span>网络平均误差</span><b id="nnLoss">—</b></div><div class="stat"><span>基准平均误差</span><b id="nnBase">—</b></div></div><p class="small muted" id="nnStatus">等待历史数据</p><div class="actions"><button class="secondary" id="nnTrain">重新学习历史</button><button class="danger" id="nnReset">独立复零</button></div><label class="small"><input type="checkbox" id="nnAuto" checked> 自动学习新记录</label><div class="warn">随机发牌不能依靠神经网络可靠预测。误差采用三分类 Brier 分数，越低越好；不显示下注方向。仅使用同牌靴相邻合法记录。</div></section><section class="panel section"><h2>DeepSeek 云端统计审计</h2><p class="small muted">手动发送汇总数据；不上传逐局牌面，不生成下注信号。云端故障不影响本地保存。</p><div class="actions"><select id="cloudModel"><option value="deepseek-flash">Flash</option><option value="deepseek-v4-pro">Pro 深度分析</option></select><label class="small"><input type="checkbox" id="autoAudit"> 自动统计审计（每新增20局，至少间隔6小时，可能产生费用）</label><button class="primary" id="cloudRun">云端统计分析</button></div><p id="auditUsage" class="small muted">费用：每次最多1200输出 Token；每日最多5次请求（进程内限制）。</p><div class="actions"><button class="secondary" id="auditHistory">查看上次报告</button></div><pre id="cloudReport" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live="polite">尚未连接</pre></section><div id="storageNotice" role="status" class="warn" hidden></div><div class="footer">V5.6 · 双引擎分析 / 五连闲暂停 · 数据校验版。拍照功能已移除；胜负统计可单独清零，历史记录保留。数据保存在当前浏览器本地，建议定期导出CSV备份。</div>
 </div>
 
 <script>
-const APP_VERSION="5.2";
+const APP_VERSION="5.6";
 const ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"],ids=["p1","p2","p3","b1","b2","b3"];
 const KEY="baccarat_rule_analyzer_v12",RESET_KEY="baccarat_rule_stats_start_v17";
 const EMBEDDED_HISTORY=/*__EMBEDDED_HISTORY__*/[];
-const STRATEGY_META={version:"reverse-v2-pause5",label:"反转规则信号（五连闲暂停）"};
+const STRATEGY_META={version:"reverse-v2-pause5",label:"原始规则历史观察（五连闲暂停）"};
 const STRATEGY_KEY="baccarat_reverse_strategy_v1";
 const SHOE_SIZE=416,RANKS_PER_SHOE=32,SHOE_KEY="baccarat_v22_current_shoe";
 
@@ -306,7 +309,7 @@ function rollingObservation(){
  let prev=null,streak=0;const results=[];
  for(const h of ordered){
   if(!prev||Number(prev.shoeId)!==Number(h.shoeId)){prev=null;streak=0;}
-  if(prev&&Number(h.no)===Number(prev.no)+1&&eligibleHand(prev)&&eligibleHand(h)&&streak<5&&analyze(prev.cards).pred&&h.outcome!=="和"&&(!rollingExcluded||!rollingExcluded.has(identity(h))))results.push(h.outcome==="庄"?1:0);
+  if(prev&&Number(h.no)===Number(prev.no)+1&&eligibleHand(prev)&&eligibleHand(h)&&streak<5&&analyze(prev.cards).pred&&h.outcome!=="和"&&(!rollingExcluded||!rollingExcluded.has(identity(h))))results.push(h.outcome===analyze(prev.cards).pred?1:0);
   streak=advancePlayerStreak(streak,h);prev=h;
  }
  const recent=results.slice(-7),n=recent.length,hits=recent.reduce((a,b)=>a+b,0);
@@ -322,7 +325,7 @@ function getNextRecommendation(){
  const reversed=!!originalSignal;
  const observation=rollingObservation();
   const pred=null; // V5 research-only: no live betting direction
- return{observation,analysis,originalSignal,pred,reversed:!!pred&&reversed,streak,paused,remaining:0,strategyVersion:"reverse-v2-pause5-observe533"};
+ return{observation,analysis,originalSignal,pred,reversed:!!pred&&reversed,streak,paused,remaining:0,strategyVersion:"original-v56-history-observe533"};
 }
 
 function deriveNextShoeId(){const maxShoe=hands.reduce((m,h)=>{const id=Number(h.shoeId);return Number.isFinite(id)&&id>m?id:m},0);return maxShoe+1}
@@ -384,6 +387,7 @@ function addSharedRank(rank){
 }
 function renderSharedKeypad(){
  const box=document.getElementById("sharedCardKeypad");
+ box.replaceChildren();
  const order=["A","2","3","10","K","4","5","6","J","7","8","9","Q"];
  order.forEach((rank,i)=>{const b=document.createElement("button");b.type="button";b.textContent=rank;b.style.gridRow=String(i<5?1:i<9?2:3);b.style.gridColumn=String(i<5?i+1:i<9?i-4:i-8);b.addEventListener("click",()=>addSharedRank(rank));box.appendChild(b)});
 }
@@ -401,10 +405,10 @@ function analyze(cs){
  let seq=chronologicalCards(cs),n=seq.length;
  if(!n)return{n,pred:null};
  let total=seq.reduce((s,c)=>s+pip(c.rank),0),last=seq[seq.length-1],pubs=seq.filter(c=>pub(c.rank)).length;
- let r1=n<=2&&total%10===0&&pip(last.rank)>=5;
- let r2=n>=3&&pubs>0&&pip(last.rank)<=4&&!pub(last.rank),r3=pubs===0,pred=null,trigger="无规则触发",conflict=false;
- if(r2){pred="闲";trigger="规则2"}else if(r3){pred="闲";trigger="规则3"}
- return{n,total,digit:total%10,last:last.rank,lastSlot:last.slot,pubs,r1,r2,r3,pred,trigger,conflict,r1LegacyImpossible:true};
+ let r1=pubs>=1&&pubs<=2&&pip(last.rank)>5;
+ let r2=pubs>=3&&pip(last.rank)<4&&!pub(last.rank),r3=pubs===0,pred=null,trigger="无规则触发",conflict=false;
+ if(r1){pred="庄";trigger="规则1"}else if(r2){pred="闲";trigger="规则2"}else if(r3){pred="闲";trigger="规则3"}
+ return{n,total,digit:total%10,last:last.rank,lastSlot:last.slot,pubs,r1,r2,r3,pred,trigger,conflict,r1LegacyImpossible:false};
 }
 function baccaratResult(cs=null){
  const v=id=>cs?(cs.find(c=>c.slot===id)?.rank||""):document.getElementById(id).value;
@@ -468,7 +472,7 @@ function updateCalc(){
   ?`当前已录入 ${a.n} 张牌｜录入牌点数合计 ${a.total}｜公牌 ${a.pubs} 张<br>
      <span class="tag">规则2 ${a.r2?"触发":"未触发"}</span>
      <span class="tag">规则3 ${a.r3?"触发":"未触发"}</span>
-     <span class="tag" style="opacity:.55">规则1 已停用（条件矛盾）</span>`
+     <span class="tag" style="opacity:.55">规则1 ${a.r1?"触发":"未触发"}</span>`
   :"请录入至少两张牌。";
  const box=document.getElementById("autoOutcome");
  if(br.status==="complete"){
@@ -594,7 +598,7 @@ function renderJudgement(){
  const pick=document.querySelector("#prediction .pick");
  if(rec.paused){pick.className="pick pausedText";pick.textContent="暂停推荐"}
  else if(rec.pred){pick.className="pick "+(rec.pred==="庄"?"bankerText":"playerText");pick.textContent=rec.pred}
- else{pick.className="pick none";pick.textContent=rec.observation&&!rec.observation.ready?"观望":"仅统计观察"}
+ else{pick.className="pick none";pick.textContent=shoeState.complete?"牌靴结束":!hands.length?"等待数据":rec.observation.n<7?"样本不足":!rec.observation.ready?"未达历史阈值":"历史阈值已达"}
  const o=rec.observation;document.getElementById("totalPred").textContent=o.n;document.getElementById("hitRate").textContent=o.n?`${o.hits}/${o.n}（${(o.rate*100).toFixed(1)}%）`:"—";document.getElementById("rollingStatus").textContent=`虚拟验证：${o.hits}/${o.n}（${o.n?(o.rate*100).toFixed(1)+"%":"—"}）｜阈值53.3%｜${o.ready?"达到历史阈值":"观望"}`;
   document.getElementById("topThreshold").textContent=rec.paused?"五连闲暂停":o.ready?"历史阈值已达":"观察中";document.getElementById("rollingRestore").disabled=!rollingExcluded;
   document.getElementById("topRule").textContent=rec.paused?"规则：五连闲暂停":`规则：${rec.originalSignal?rec.analysis.trigger+"已触发":"未触发"} · 连闲 ${rec.streak}/5` ;
@@ -620,10 +624,11 @@ function renderStrategyLab(){
 }
 function backtestRows(){
  const strategies=[
-  {name:"反转＋五连闲暂停",fn:(cs,streak)=>streak>=PLAYER_PAUSE_LIMIT?null:analyze(cs).pred?"庄":null},
+  {name:"原始规则＋五连闲暂停",fn:(cs,streak)=>streak>=PLAYER_PAUSE_LIMIT?null:analyze(cs).pred},
+  {name:"规则1",fn:cs=>analyze(cs).r1?"庄":null},
   {name:"规则2",fn:cs=>analyze(cs).r2?"闲":null},
   {name:"规则3",fn:cs=>analyze(cs).r3?"闲":null},
-  {name:"反转策略",fn:cs=>analyze(cs).pred?"庄":null},
+  {name:"原始规则合计",fn:cs=>analyze(cs).pred},
   {name:"永远庄",fn:()=>"庄"},
   {name:"永远闲",fn:()=>"闲"}
  ];
